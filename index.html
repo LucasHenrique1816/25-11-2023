@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você 🤎</title>
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fff5f7 0%, #fffaf5 100%);
+            color: #8b4513;
+            font-family: 'Alex Brush', cursive;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .hidden { 
+            display: none !important;
+        }
+
+        /* Laço */
+        #laco-container {
+            margin-top: 80px;
+            animation: fadeIn 1.5s ease-in-out;
+            transition: opacity 2s ease-out;
+        }
+
+        #laco {
+            width: 100%;
+            max-width: 700px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+            filter: drop-shadow(0 8px 16px rgba(139, 69, 19, 0.3));
+        }
+
+        #laco:hover {
+            transform: scale(1.15);
+        }
+
+        .abrame {
+            font-size: 48px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            color: #8b4513;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .data-inicial {
+            font-size: 48px;
+            margin-top: 8px;
+            color: #8b4513;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Controle de música */
+        #music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(139, 69, 19, 0.1);
+            border: 1px solid #8b4513;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        #music-control:hover {
+            background: rgba(139, 69, 19, 0.2);
+            transform: scale(1.1);
+        }
+
+        #conteudo {
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+
+        #conteudo.visible {
+            opacity: 1;
+        }
+
+        .texto {
+            font-size: 34px;
+            padding: 20px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 30px auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+            color: #8b4513;
+        }
+
+        .texto.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .frase {
+            font-size: 32px;
+            margin-top: 30px;
+            padding: 0 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+            color: #8b4513;
+            line-height: 1.5;
+        }
+
+        .frase.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .imagem-topo {
+            width: 100%;
+            max-width: 700px;
+            margin-top: 20px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1.5s ease-out;
+        }
+
+        .imagem-topo.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .imagem-final {
+            width: 100%;
+            max-width: 700px;
+            margin-top: 40px;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1.8s ease-out;
+        }
+
+        .imagem-final.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #download-btn {
+            margin: 40px auto 20px auto;
+            padding: 12px 30px;
+            font-size: 22px;
+            border: 2px solid #8b4513;
+            background: none;
+            color: #8b4513;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            font-family: 'Alex Brush', cursive;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.2);
+        }
+
+        #download-btn.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #download-btn:hover {
+            background: #8b4513;
+            color: #fffaf5;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+        }
+
+        #replay {
+            margin: 20px auto 30px auto;
+            padding: 8px 20px;
+            font-size: 18px;
+            border: 1px solid #8b4513;
+            background: none;
+            color: #8b4513;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            font-family: 'Alex Brush', cursive;
+        }
+
+        #replay.show {
+            opacity: 0.6;
+            transform: translateY(0);
+        }
+
+        #replay:hover {
+            opacity: 1;
+            background: rgba(139, 69, 19, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Corações flutuantes */
+        .coracao {
+            position: fixed;
+            font-size: 20px;
+            opacity: 0;
+            pointer-events: none;
+            animation: flutuar 4s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes flutuar {
+            0% { 
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { 
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Controle de música -->
+    <div id="music-control" class="hidden" title="Controlar música">
+        🎵
+    </div>
+
+    <!-- Áudio de fundo (coloque o caminho da sua música) -->
+    <audio id="background-music" loop>
+        <source src="drive.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Tela do laço -->
+    <div id="laco-container">
+        <img id="laco" src="laco-line-art.png" alt="Laço em line art">
+        <p class="abrame">Para a minha alma gemea</p>
+        <p class="data-inicial">25/11</p>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div id="conteudo" class="hidden">
+
+        <!-- Imagem inicial -->
+        <img class="imagem-topo" src="imagem-topo.png" alt="Imagem inicial">
+
+        <!-- Texto digitado -->
+        <p id="texto-digitado" class="texto"></p>
+
+        <!-- Frases fixas -->
+        <p class="frase">Te amo em todas as vidas,</p>
+        <p class="frase">por todo o infinito.</p>
+
+        <!-- Imagem final -->
+        <img class="imagem-final" src="imagem-final.png" alt="Imagem final">
+
+        <!-- Botão Download -->
+        <button id="download-btn">
+            Baixar Carta
+        </button>
+
+        <!-- Replay -->
+        <button id="replay">Recomeçar</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        const laco = document.getElementById('laco');
+        const lacoContainer = document.getElementById('laco-container');
+        const conteudo = document.getElementById('conteudo');
+        const musicControl = document.getElementById('music-control');
+        const backgroundMusic = document.getElementById('background-music');
+        const downloadBtn = document.getElementById('download-btn');
+        let musicPlaying = false;
+
+        // Controle de música
+        musicControl.addEventListener('click', () => {
+            if (musicPlaying) {
+                backgroundMusic.pause();
+                musicControl.innerHTML = '🎵';
+                musicPlaying = false;
+            } else {
+                backgroundMusic.play();
+                musicControl.innerHTML = '🔇';
+                musicPlaying = true;
+            }
+        });
+
+        // Download da carta
+        downloadBtn.addEventListener('click', () => {
+            // Criar link de download
+            const link = document.createElement('a');
+            link.href = 'download.png';
+            link.download = 'carta-de-amor-25-11.png';
+            link.click();
+        });
+
+        // Criar corações flutuantes
+        function criarCoracao() {
+            const coracao = document.createElement('div');
+            coracao.classList.add('coracao');
+            coracao.innerHTML = '❤️';
+            coracao.style.left = Math.random() * 100 + 'vw';
+            coracao.style.animationDelay = Math.random() * 4 + 's';
+            coracao.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(coracao);
+            
+            setTimeout(() => coracao.remove(), 7000);
+        }
+
+        laco.addEventListener('click', () => {
+            // Fade out suave do laço
+            lacoContainer.style.opacity = "0";
+
+            // Tentar iniciar música automaticamente
+            backgroundMusic.play().then(() => {
+                musicPlaying = true;
+                musicControl.innerHTML = '🔇';
+            }).catch(() => {
+                musicPlaying = false;
+                musicControl.innerHTML = '🎵';
+            });
+
+            setTimeout(() => {
+                lacoContainer.classList.add('hidden');
+                conteudo.classList.remove('hidden');
+                musicControl.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    conteudo.classList.add('visible');
+                    iniciarSequencia();
+                    
+                    setInterval(criarCoracao, 800);
+                }, 50);
+            }, 2000);
+        });
+
+        const texto = "Acredito que em todas as nossas vidas, a partir do momento em que nascemos, nosso caminho nao e tracado em linha reta e com traços perfeitos, mas em curvas e nuances, pois em todas as trajetórias que o universo nos conduz, nossos traços sempre se encontram, para juntos, desenhar a nossa historia de amor em linhas eternas";
+        let i = 0;
+
+        function iniciarSequencia() {
+            const imagemTopo = document.querySelector('.imagem-topo');
+            const textoDigitado = document.getElementById('texto-digitado');
+            
+            setTimeout(() => {
+                imagemTopo.classList.add('show');
+            }, 300);
+
+            setTimeout(() => {
+                textoDigitado.classList.add('show');
+                iniciarDigitacao();
+            }, 1800);
+        }
+
+        function iniciarDigitacao() {
+            const elemento = document.getElementById("texto-digitado");
+            elemento.textContent = "";
+            i = 0;
+
+            function digitar() {
+                if (i < texto.length) {
+                    elemento.textContent += texto.charAt(i);
+                    i++;
+                    setTimeout(digitar, 70);
+                } else {
+                    mostrarRestante();
+                }
+            }
+            digitar();
+        }
+
+        function mostrarRestante() {
+            const frases = document.querySelectorAll('.frase');
+            const imagemFinal = document.querySelector('.imagem-final');
+            const replay = document.getElementById('replay');
+
+            setTimeout(() => {
+                frases[0].classList.add('show');
+            }, 500);
+
+            setTimeout(() => {
+                frases[1].classList.add('show');
+            }, 1500);
+
+            setTimeout(() => {
+                imagemFinal.classList.add('show');
+            }, 2500);
+
+            setTimeout(() => {
+                downloadBtn.classList.add('show');
+            }, 3500);
+
+            setTimeout(() => {
+                replay.classList.add('show');
+            }, 4000);
+        }
+
+        document.getElementById("replay").addEventListener("click", () => {
+            conteudo.classList.remove('visible');
+            
+            setTimeout(() => {
+                i = 0;
+                document.querySelectorAll('.show').forEach(el => el.classList.remove('show'));
+                document.getElementById("texto-digitado").textContent = "";
+                
+                conteudo.classList.add('hidden');
+                musicControl.classList.add('hidden');
+                lacoContainer.classList.remove('hidden');
+                lacoContainer.style.opacity = "1";
+                
+                backgroundMusic.pause();
+                backgroundMusic.currentTime = 0;
+                musicPlaying = false;
+                musicControl.innerHTML = '🎵';
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>
